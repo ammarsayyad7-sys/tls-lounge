@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TLS — The Lounge &amp; Screen | Private Cinema &amp; Celebration Lounge</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            display: ['Cinzel', 'serif'],
+          },
+          colors: {
+            obsidian: '#0A0A0D',
+            charcoal: '#121217',
+            surface: '#181820',
+            gold: {
+              DEFAULT: '#D4AF37',
+              light: '#F3D675',
+              dark: '#A6831E',
+            },
+            crimson: '#E11D48',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0A0A0D;
+      color: #F4F4F6;
+      overflow-x: hidden;
+    }
+    .glass-card {
+      background: rgba(18, 18, 23, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+    }
+    .glass-hover {
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .glass-hover:hover {
+      border-color: rgba(212, 175, 55, 0.5);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 45px -15px rgba(212, 175, 55, 0.18);
+    }
+    .gold-text {
+      background: linear-gradient(135deg, #F7E49C 0%, #D4AF37 50%, #B38728 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #E5C158 0%, #D4AF37 55%, #B08722 100%);
+      color: #0A0A0D;
+      transition: all 0.25s ease;
+    }
+    .gold-btn:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 12px 30px -6px rgba(212, 175, 55, 0.45);
+    }
+    .ambient-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .ticket-notch-l, .ticket-notch-r {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      background-color: #0A0A0D;
+      border-radius: 9999px;
+      top: 52%;
+      transform: translateY(-50%);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+    }
+    .ticket-notch-l { left: -13px; }
+    .ticket-notch-r { right: -13px; }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #0A0A0D; }
+    ::-webkit-scrollbar-thumb { background: #272732; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-obsidian">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-box" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Announcement Banner -->
+  <div class="bg-gradient-to-r from-[#1A1408] via-[#281E0B] to-[#1A1408] border-b border-gold/25 py-2 px-4 text-center relative z-40">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm">
+      <span class="px-2 py-0.5 rounded bg-crimson text-white font-bold text-[10px] uppercase tracking-wider">Special Offer</span>
+      <span id="ui-banner-text" class="text-gray-200 font-medium">GRAND OPENING OFFER: Use code TLS15 for 15% OFF on Private Screenings!</span>
+      <button onclick="copyAndApplyOffer()" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-gold/20 border border-gold/40 text-gold font-mono font-bold text-xs hover:bg-gold/30 transition-colors" title="Click to copy & apply">
+        <span>CODE: <span id="ui-banner-code">TLS15</span></span>
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Sticky Header (Strict Locked Customer View: Zero Edit Controls Here) -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center text-obsidian font-display font-extrabold text-base shadow-lg shadow-gold/25 group-hover:scale-105 transition-transform">
+          TLS
+        </div>
+        <div>
+          <span id="ui-nav-title" class="block font-serif font-bold text-base sm:text-lg tracking-wide text-white leading-tight">
+            TLS <span class="text-gold">— The Lounge &amp; Screen</span>
+          </span>
+          <span class="block text-[11px] text-gray-400 tracking-wider">@tls.theloungeandscreen</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-gray-300">
+        <a href="#packages" class="hover:text-gold transition-colors">Packages</a>
+        <a href="#gallery" class="hover:text-gold transition-colors">Gallery</a>
+        <a href="#experience" class="hover:text-gold transition-colors">Experience</a>
+        <a href="#booking" class="hover:text-gold transition-colors">Book Slot</a>
+        <a href="#contact" class="hover:text-gold transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a id="ui-nav-insta" href="https://www.instagram.com/tls.theloungeandscreen" target="_blank" rel="noopener noreferrer" class="hidden sm:flex w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 items-center justify-center text-gray-300 hover:text-gold transition-colors" title="Instagram">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="#booking" class="gold-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold shadow-md">
+          Book Now
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Sub-Navigation -->
+    <div class="lg:hidden flex items-center justify-around border-t border-white/5 py-2 text-xs text-gray-300 bg-obsidian">
+      <a href="#packages" class="hover:text-gold px-2 py-1">Packages</a>
+      <a href="#gallery" class="hover:text-gold px-2 py-1">Gallery</a>
+      <a href="#experience" class="hover:text-gold px-2 py-1">Moods</a>
+      <a href="#booking" class="text-gold font-bold px-2 py-1">Book Slot</a>
+      <a href="#contact" class="hover:text-gold px-2 py-1">Contact</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative pt-14 pb-20 sm:pt-20 sm:pb-28 overflow-hidden">
+    <div class="ambient-orb w-96 h-96 bg-gold/15 -top-24 -left-24"></div>
+    <div class="ambient-orb w-96 h-96 bg-crimson/15 top-36 -right-24"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-gold/30 text-gold text-xs sm:text-sm font-medium mb-6">
+        <span class="w-2 h-2 rounded-full bg-crimson animate-pulse"></span>
+        <span>4K Dolby Atmos • 100% Private Suites • Custom Celebrations</span>
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white max-w-4xl mx-auto leading-[1.12]">
+        Your Private <span class="gold-text">Cinema &amp; Celebration</span> Lounge
+      </h1>
+
+      <p class="mt-6 text-base sm:text-lg md:text-xl text-gray-300 max-w-2xl mx-auto leading-relaxed font-light">
+        Experience ultra-luxury private theatre suites tailored for unforgettable birthdays, romantic couple dates, live cricket matches, PS5 gaming nights, and gourmet lounge dining.
+      </p>
+
+      <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#booking" class="w-full sm:w-auto gold-btn px-8 py-4 rounded-2xl font-extrabold text-base flex items-center justify-center gap-2 shadow-xl">
+          <span>Reserve Your Slot</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </a>
+        <a href="#packages" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-semibold text-base bg-white/5 hover:bg-white/10 border border-white/15 text-white flex items-center justify-center gap-2 transition-all">
+          <span>Explore Packages &amp; Rates</span>
+        </a>
+      </div>
+
+      <!-- Quick Highlights -->
+      <div class="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
+        <div class="glass-card rounded-2xl p-4 flex items-center gap-3.5 text-left">
+          <div class="w-11 h-11 rounded-xl bg-gold/15 text-gold flex items-center justify-center font-display font-bold text-sm shrink-0">4K</div>
+          <div>
+            <p class="font-bold text-white text-sm">4K Dolby Atmos</p>
+            <p class="text-xs text-gray-400">120-Inch Cinema Screen &amp; Surround Sound</p>
+          </div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 flex items-center gap-3.5 text-left">
+          <div class="w-11 h-11 rounded-xl bg-crimson/15 text-crimson flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          </div>
+          <div>
+            <p class="font-bold text-white text-sm">100% Private</p>
+            <p class="text-xs text-gray-400">Soundproof Suites for Couples &amp; Families</p>
+          </div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 flex items-center gap-3.5 text-left">
+          <div class="w-11 h-11 rounded-xl bg-gold/15 text-gold flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+          </div>
+          <div>
+            <p class="font-bold text-white text-sm">Custom Decor</p>
+            <p class="text-xs text-gray-400">Neon Signs, Fog Entry, Roses &amp; Cakes</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Packages & Rates Section -->
+  <section id="packages" class="py-16 sm:py-24 border-t border-white/5 bg-charcoal/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-gold text-xs font-bold tracking-widest uppercase">Curated Suites</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">Packages &amp; Rates</h2>
+        <p class="text-gray-400 text-sm sm:text-base mt-2">Transparent luxury packages with zero hidden fees. Choose your celebration vibe.</p>
+      </div>
+
+      <div id="ui-packages-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Rendered from STATE.packages -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Room Vibe & Lighting Mood Switcher -->
+  <section id="experience" class="py-16 sm:py-24 border-t border-white/5 relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-gold text-xs font-bold tracking-widest uppercase">Interactive Experience</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">Room Vibe &amp; Lighting Mood Switcher</h2>
+        <p class="text-gray-400 text-sm sm:text-base mt-2">Click a lighting theme below to preview how your private TLS suite transforms for your event.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+        <button onclick="switchMood('gold')" data-mood="gold" class="mood-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gold text-obsidian shadow-lg transition-all">
+          ✨ Royal Gold
+        </button>
+        <button onclick="switchMood('rose')" data-mood="rose" class="mood-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-gray-300 hover:bg-white/10 border border-white/10 transition-all">
+          🌹 Romantic Rose
+        </button>
+        <button onclick="switchMood('neon')" data-mood="neon" class="mood-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-gray-300 hover:bg-white/10 border border-white/10 transition-all">
+          🎉 Neon Party
+        </button>
+        <button onclick="switchMood('cinema')" data-mood="cinema" class="mood-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-gray-300 hover:bg-white/10 border border-white/10 transition-all">
+          🎬 Cinema Dark
+        </button>
+      </div>
+
+      <div id="mood-stage" class="rounded-3xl p-6 sm:p-10 border transition-all duration-700 bg-[#14110B] border-gold/45 shadow-[0_0_90px_-20px_rgba(212,175,55,0.35)]">
+        <div class="max-w-3xl mx-auto">
+          <div id="mood-screen" class="aspect-[21/9] rounded-2xl border-2 border-gold/60 bg-gradient-to-b from-[#261E11] to-[#0A0A0D] flex flex-col items-center justify-center p-6 text-center transition-all duration-700 shadow-2xl">
+            <span id="mood-badge" class="px-3 py-1 rounded-full bg-gold/20 text-gold text-[11px] font-bold uppercase tracking-widest mb-2">Royal Gold Theme</span>
+            <h3 id="mood-title" class="font-serif text-xl sm:text-3xl font-bold text-white">Warm Golden Chandelier &amp; Velvet Glow</h3>
+            <p id="mood-desc" class="text-xs sm:text-sm text-gray-300 mt-2 max-w-lg">Perfect for luxury family screenings, milestone anniversaries, and golden-hour portraits.</p>
+          </div>
+          <div class="mt-6 grid grid-cols-3 gap-4 items-center">
+            <div id="mood-seat-l" class="h-14 rounded-2xl bg-gold/15 border border-gold/30 flex items-center justify-center text-xs font-semibold text-gold transition-all duration-700">
+              VIP Recliner L
+            </div>
+            <div class="text-center">
+              <div id="mood-strip" class="h-2 rounded-full bg-gold shadow-[0_0_20px_#D4AF37] transition-all duration-700"></div>
+              <span class="text-[11px] text-gray-400 mt-2 block">Smart RGB Wall Ambience</span>
+            </div>
+            <div id="mood-seat-r" class="h-14 rounded-2xl bg-gold/15 border border-gold/30 flex items-center justify-center text-xs font-semibold text-gold transition-all duration-700">
+              VIP Recliner R
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo Gallery Section -->
+  <section id="gallery" class="py-16 sm:py-24 border-t border-white/5 bg-charcoal/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-gold text-xs font-bold tracking-widest uppercase">Inside TLS</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">Lounge &amp; Theatre Gallery</h2>
+        <p class="text-gray-400 text-sm sm:text-base mt-2">Click any photo to view full-screen details of our private cinema, celebration decor &amp; lounge setups.</p>
+      </div>
+
+      <div id="ui-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered from STATE.gallery -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Smart Booking & Instant VIP Pass Generator -->
+  <section id="booking" class="py-16 sm:py-24 border-t border-white/5 relative">
+    <div class="ambient-orb w-96 h-96 bg-gold/10 bottom-20 left-10"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-gold text-xs font-bold tracking-widest uppercase">Instant Reservation</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">Book Your Slot &amp; Generate VIP Pass</h2>
+        <p class="text-gray-400 text-sm sm:text-base mt-2">Select your package, check live slot availability, customize add-ons, and get your instant digital VIP Pass.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Form Column -->
+        <div class="lg:col-span-7 space-y-6">
+
+          <!-- 1. Select Package -->
+          <div class="glass-card rounded-2xl p-5 sm:p-6">
+            <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2.5 mb-4">
+              <span class="w-7 h-7 rounded-lg bg-gold text-obsidian text-xs font-extrabold flex items-center justify-center">1</span>
+              <span>Select Package</span>
+            </h3>
+            <div id="ui-booking-packages" class="space-y-3"></div>
+          </div>
+
+          <!-- 2. Choose Date, Time Slot & Guests -->
+          <div class="glass-card rounded-2xl p-5 sm:p-6">
+            <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2.5 mb-4">
+              <span class="w-7 h-7 rounded-lg bg-gold text-obsidian text-xs font-extrabold flex items-center justify-center">2</span>
+              <span>Date, Time Slot &amp; Number of Guests</span>
+            </h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Event Date</label>
+                <input type="date" id="book-date" onchange="refreshSummary()" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white focus:outline-none focus:border-gold text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Number of Guests</label>
+                <div class="flex items-center justify-between bg-obsidian border border-white/15 rounded-xl px-3 py-2">
+                  <button type="button" onclick="adjustGuests(-1)" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold text-lg flex items-center justify-center">-</button>
+                  <div class="text-center">
+                    <span id="book-guests-val" class="text-base font-bold text-white">2</span>
+                    <span class="text-[11px] text-gray-400 block">Guests</span>
+                  </div>
+                  <button type="button" onclick="adjustGuests(1)" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold text-lg flex items-center justify-center">+</button>
+                </div>
+                <p id="ui-extra-guest-hint" class="text-[11px] text-gray-400 mt-1.5">+₹200 per extra guest beyond package limit</p>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Choose Time Slot (Live Status)</label>
+              <div id="ui-booking-slots" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </div>
+          </div>
+
+          <!-- 3. Optional Celebration Add-Ons -->
+          <div class="glass-card rounded-2xl p-5 sm:p-6">
+            <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2.5 mb-1">
+              <span class="w-7 h-7 rounded-lg bg-gold text-obsidian text-xs font-extrabold flex items-center justify-center">3</span>
+              <span>Optional Celebration Add-Ons</span>
+            </h3>
+            <p class="text-xs text-gray-400 mb-4">Make your surprise extra special with neon signs, cold pyro, cake &amp; snacks.</p>
+            <div id="ui-booking-addons" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+
+          <!-- 4. Customer Details -->
+          <div class="glass-card rounded-2xl p-5 sm:p-6">
+            <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2.5 mb-4">
+              <span class="w-7 h-7 rounded-lg bg-gold text-obsidian text-xs font-extrabold flex items-center justify-center">4</span>
+              <span>Your Contact Details</span>
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Customer Name *</label>
+                <input type="text" id="book-name" placeholder="Enter your full name" oninput="refreshSummary()" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-gold text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Mobile / WhatsApp Number *</label>
+                <input type="tel" id="book-phone" placeholder="10-digit mobile number" oninput="refreshSummary()" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-gold text-sm" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Special Request (Optional)</label>
+                <input type="text" id="book-notes" placeholder="e.g. Cake message, Movie title, Theme color..." oninput="refreshSummary()" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-gold text-sm" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sticky Live Price Breakdown -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24">
+          <div class="glass-card rounded-3xl p-6 border-gold/40 shadow-2xl">
+            <div class="flex items-center justify-between pb-4 border-b border-white/10">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-gold">Live Price Breakdown</span>
+                <h3 class="font-serif text-xl font-bold text-white mt-0.5">Booking Summary</h3>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-gold/15 text-gold flex items-center justify-center font-display font-extrabold text-sm">TLS</div>
+            </div>
+
+            <div class="py-4 space-y-2.5 text-sm border-b border-white/10">
+              <div class="flex justify-between gap-3">
+                <span class="text-gray-400">Package</span>
+                <span id="sum-pkg-name" class="font-bold text-white text-right">—</span>
+              </div>
+              <div class="flex justify-between gap-3">
+                <span class="text-gray-400">Date &amp; Slot</span>
+                <span id="sum-slot-info" class="font-medium text-gray-200 text-right">—</span>
+              </div>
+              <div class="flex justify-between gap-3">
+                <span class="text-gray-400">Guests</span>
+                <span id="sum-guest-info" class="font-medium text-gray-200">2 Guests</span>
+              </div>
+              <div id="sum-addons-box" class="hidden pt-2 border-t border-white/5 space-y-1">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-gold block">Selected Add-Ons</span>
+                <div id="sum-addons-items" class="text-xs text-gray-300 space-y-1"></div>
+              </div>
+            </div>
+
+            <!-- Promo Code Box -->
+            <div class="py-4 border-b border-white/10">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-2">Promo Code</label>
+              <div class="flex gap-2">
+                <input type="text" id="book-promo" placeholder="Enter code (e.g. TLS15)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white uppercase font-mono text-xs sm:text-sm focus:outline-none focus:border-gold" />
+                <button type="button" onclick="applyPromo()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-gold hover:text-obsidian text-white font-bold text-xs sm:text-sm transition-colors">
+                  Apply
+                </button>
+              </div>
+              <p id="promo-feedback" class="text-xs mt-1.5 hidden"></p>
+            </div>
+
+            <!-- Payable Amounts -->
+            <div class="py-4 space-y-2 text-sm">
+              <div class="flex justify-between text-gray-400">
+                <span>Package Price</span>
+                <span id="sum-pkg-price">₹0</span>
+              </div>
+              <div id="sum-extra-row" class="hidden flex justify-between text-gray-400">
+                <span>Extra Guests</span>
+                <span id="sum-extra-price">₹0</span>
+              </div>
+              <div id="sum-addon-row" class="hidden flex justify-between text-gray-400">
+                <span>Add-Ons Total</span>
+                <span id="sum-addon-price">₹0</span>
+              </div>
+              <div id="sum-disc-row" class="hidden flex justify-between text-emerald-400 font-semibold">
+                <span id="sum-disc-label">Promo Discount</span>
+                <span id="sum-disc-val">-₹0</span>
+              </div>
+              <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+                <span class="text-base font-bold text-white">Total Payable</span>
+                <span id="sum-total-payable" class="text-2xl font-extrabold text-gold">₹0</span>
+              </div>
+            </div>
+
+            <button type="button" onclick="generateVipPass()" class="w-full py-4 px-5 rounded-2xl gold-btn font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shadow-xl">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/></svg>
+              <span>Generate VIP Pass &amp; Book on WhatsApp</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location, Timings & Contact Section -->
+  <section id="contact" class="py-16 sm:py-24 border-t border-white/10 bg-charcoal/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
+            <div>
+              <h3 id="ui-contact-name" class="font-serif text-2xl font-bold text-white">TLS — The Lounge &amp; Screen</h3>
+              <p class="text-sm text-gold mt-0.5">Private Cinema • Celebrations • Cafe Lounge</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
+              ● Open Daily
+            </span>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-gold/15 text-gold flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Venue Address</span>
+              <p id="ui-contact-address" class="text-white font-medium text-base mt-1 leading-relaxed">
+                TLS — The Lounge &amp; Screen, Main City Square, India
+              </p>
+              <a id="ui-contact-map" href="https://maps.google.com/?q=TLS+The+Lounge+and+Screen" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-gold hover:text-gold-light mt-2">
+                <span>Open in Google Maps</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-gold/15 text-gold flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            </div>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Call &amp; WhatsApp Desk</span>
+              <p id="ui-contact-phone" class="text-white font-bold text-lg mt-1">+91 98765 43210</p>
+              <div class="flex flex-wrap items-center gap-3 mt-3">
+                <a id="ui-call-link" href="tel:+919876543210" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold transition-colors">
+                  Direct Call
+                </a>
+                <button onclick="chatWhatsApp()" class="px-4 py-2 rounded-xl bg-[#25D366]/20 hover:bg-[#25D366]/30 border border-[#25D366]/40 text-[#25D366] text-xs font-semibold transition-colors">
+                  WhatsApp Chat
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-white/10">
+            <div class="bg-white/5 p-3.5 rounded-2xl">
+              <span class="text-[11px] uppercase tracking-wider text-gray-400 block">Operating Hours</span>
+              <span class="text-sm font-bold text-white mt-0.5 block">10:00 AM – 12:00 AM</span>
+            </div>
+            <div class="bg-white/5 p-3.5 rounded-2xl">
+              <span class="text-[11px] uppercase tracking-wider text-gray-400 block">Official Instagram</span>
+              <a id="ui-contact-insta" href="https://www.instagram.com/tls.theloungeandscreen" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-gold hover:underline mt-0.5 block truncate">
+                @tls.theloungeandscreen
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-br from-charcoal to-obsidian">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-gold/15 text-gold text-xs font-bold">Luxury Concierge</span>
+            <h3 class="font-serif text-2xl font-bold text-white mt-4">Planning a Midnight Surprise?</h3>
+            <p class="text-sm text-gray-400 mt-3 leading-relaxed">
+              Our team arranges custom LED welcome screens, cold-pyro entries, flower decor, and freshly baked cakes before you step in.
+            </p>
+          </div>
+          <div class="mt-8 pt-6 border-t border-white/10">
+            <a href="#booking" class="w-full py-3.5 px-5 rounded-xl gold-btn font-extrabold text-sm flex items-center justify-center">
+              Reserve Your Private Suite →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subtle Footer with Hidden Owner Login Link -->
+  <footer class="border-t border-white/10 bg-obsidian py-8 text-xs text-gray-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-gray-400 font-medium">© 2026 <span id="ui-footer-name">TLS — The Lounge &amp; Screen</span>. All Rights Reserved.</p>
+      <div class="flex items-center gap-6">
+        <a id="ui-footer-insta" href="https://www.instagram.com/tls.theloungeandscreen" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors">Instagram</a>
+        <a href="#booking" class="hover:text-gold transition-colors">Book Slot</a>
+        <button onclick="openPinModal()" class="text-gray-600 hover:text-gold transition-colors flex items-center gap-1" title="Owner Login">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          <span>Owner Login</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL (Photo Full-Screen Viewer) -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md" onclick="closeLightbox()">
+    <div class="max-w-3xl w-full glass-card rounded-3xl overflow-hidden border-gold/40 relative" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/75 hover:bg-gold hover:text-obsidian text-white flex items-center justify-center font-bold transition-colors">✕</button>
+      <div class="aspect-[16/10] bg-obsidian flex items-center justify-center">
+        <img id="lb-img" src="" alt="" class="w-full h-full object-contain" />
+      </div>
+      <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span id="lb-tag" class="text-[11px] font-bold uppercase tracking-widest text-gold"></span>
+          <h3 id="lb-title" class="font-serif text-xl font-bold text-white mt-0.5"></h3>
+          <p id="lb-desc" class="text-xs sm:text-sm text-gray-400 mt-1"></p>
+        </div>
+        <a href="#booking" onclick="closeLightbox()" class="gold-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-center shrink-0">Book This Setup</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIGITAL VIP ENTRY PASS MODAL -->
+  <div id="vip-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="max-w-md w-full relative">
+      <button onclick="closeVipModal()" class="mb-3 ml-auto w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">✕</button>
+
+      <div class="rounded-3xl bg-gradient-to-b from-[#1C1A24] via-[#121218] to-[#0A0A0D] border border-gold/50 shadow-[0_25px_70px_-15px_rgba(212,175,55,0.38)] overflow-hidden relative">
+        <div class="ticket-notch-l"></div>
+        <div class="ticket-notch-r"></div>
+
+        <!-- Ticket Top -->
+        <div class="bg-gradient-to-r from-gold/20 via-gold/10 to-gold/20 px-6 py-5 border-b border-dashed border-gold/40 flex items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-gold">Admit VIP • Digital Pass</span>
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-white mt-0.5">TLS — The Lounge &amp; Screen</h3>
+          </div>
+          <span id="vip-id" class="px-3 py-1 rounded-lg bg-obsidian border border-gold/40 text-gold font-mono text-xs font-extrabold shrink-0">TLS-8492</span>
+        </div>
+
+        <!-- Ticket Body -->
+        <div class="px-6 py-5 space-y-2.5 text-xs sm:text-sm border-b border-dashed border-gold/40">
+          <div class="flex justify-between gap-2">
+            <span class="text-gray-400">Guest Name</span>
+            <span id="vip-name" class="font-bold text-white text-right">—</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-gray-400">Mobile</span>
+            <span id="vip-phone" class="font-medium text-gray-200">—</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-gray-400">Package</span>
+            <span id="vip-pkg" class="font-bold text-gold text-right">—</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-gray-400">Date &amp; Slot</span>
+            <span id="vip-slot" class="font-semibold text-white text-right">—</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-gray-400">Party Size</span>
+            <span id="vip-guests" class="font-medium text-gray-200">—</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-gray-400">Add-Ons</span>
+            <span id="vip-addons" class="font-medium text-gray-300 text-right max-w-[180px]">None</span>
+          </div>
+        </div>
+
+        <!-- Ticket Footer with QR Visual Badge -->
+        <div class="px-6 py-4 flex items-center justify-between bg-obsidian/70">
+          <div>
+            <span class="text-[11px] text-gray-400 block">Total Payable</span>
+            <span id="vip-total" class="text-2xl font-extrabold text-gold">₹0</span>
+            <span class="text-[10px] text-emerald-400 font-bold uppercase tracking-wider block mt-0.5">● Ready for WhatsApp Confirmation</span>
+          </div>
+          <!-- Stylized QR Visual Badge -->
+          <div class="w-14 h-14 rounded-xl bg-white p-1.5 shrink-0 flex items-center justify-center" title="VIP Entry Code">
+            <svg viewBox="0 0 36 36" class="w-full h-full fill-obsidian">
+              <rect x="2" y="2" width="10" height="10" rx="1.5"/>
+              <rect x="4" y="4" width="6" height="6" fill="white"/>
+              <rect x="5.5" y="5.5" width="3" height="3"/>
+              <rect x="24" y="2" width="10" height="10" rx="1.5"/>
+              <rect x="26" y="4" width="6" height="6" fill="white"/>
+              <rect x="27.5" y="5.5" width="3" height="3"/>
+              <rect x="2" y="24" width="10" height="10" rx="1.5"/>
+              <rect x="4" y="26" width="6" height="6" fill="white"/>
+              <rect x="5.5" y="27.5" width="3" height="3"/>
+              <rect x="15" y="4" width="3" height="6"/>
+              <rect x="15" y="14" width="6" height="6" rx="1"/>
+              <rect x="4" y="15" width="7" height="3"/>
+              <rect x="25" y="15" width="7" height="3"/>
+              <rect x="15" y="25" width="4" height="9"/>
+              <rect x="23" y="23" width="5" height="5"/>
+              <rect x="30" y="29" width="4" height="5"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button onclick="copyVipDetails()" class="py-3.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs sm:text-sm transition-colors">
+          Copy Pass Details
+        </button>
+        <button onclick="openWhatsAppWithPass()" class="py-3.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-obsidian font-extrabold text-xs sm:text-sm shadow-lg transition-colors">
+          Send on WhatsApp ↗
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OWNER PIN LOCK MODAL -->
+  <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="glass-card rounded-3xl max-w-sm w-full p-6 sm:p-7 border-gold/40 text-center relative">
+      <button onclick="closePinModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-xs">✕</button>
+      <div class="w-12 h-12 rounded-2xl bg-gold/15 text-gold flex items-center justify-center mx-auto mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+      </div>
+      <h3 class="font-serif text-xl font-bold text-white">Owner Login</h3>
+      <p class="text-xs text-gray-400 mt-1">Enter your Owner PIN to open TLS Owner Dashboard.</p>
+      <form onsubmit="checkOwnerPin(event)" class="mt-5 space-y-4">
+        <input type="password" id="pin-input" maxlength="8" inputmode="numeric" placeholder="••••" class="w-full text-center tracking-[0.6em] text-2xl font-bold py-3 px-4 rounded-xl bg-obsidian border border-white/20 text-gold focus:outline-none focus:border-gold" />
+        <button type="submit" class="w-full py-3 rounded-xl gold-btn font-extrabold text-sm">
+          Unlock Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FULL-SCREEN TLS OWNER DASHBOARD MODAL -->
+  <div id="owner-dashboard" class="fixed inset-0 z-50 hidden flex-col bg-obsidian">
+    <!-- Top Dashboard Header -->
+    <div class="px-4 sm:px-8 py-4 bg-charcoal border-b border-gold/30 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-gold text-obsidian font-extrabold text-xs uppercase">Admin</span>
+        <h2 class="font-serif text-lg sm:text-xl font-bold text-white">TLS Owner Dashboard</h2>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button onclick="downloadUpdatedHtml()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian font-extrabold text-xs sm:text-sm shadow-lg transition-colors flex items-center gap-1.5">
+          <span>⬇ Download Updated index.html</span>
+        </button>
+        <button onclick="closeOwnerDashboard()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold">
+          Close ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Dashboard Tabs -->
+    <div class="px-4 sm:px-8 py-3 bg-obsidian border-b border-white/10 flex items-center gap-2 overflow-x-auto">
+      <button onclick="setDashTab('venue')" data-dtab="venue" class="dtab-btn px-4 py-2 rounded-xl text-xs font-bold bg-gold text-obsidian whitespace-nowrap">a) Venue &amp; Contact</button>
+      <button onclick="setDashTab('rates')" data-dtab="rates" class="dtab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-gray-300 whitespace-nowrap">b) Rates &amp; Packages</button>
+      <button onclick="setDashTab('slots')" data-dtab="slots" class="dtab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-gray-300 whitespace-nowrap">c) Slot Status</button>
+      <button onclick="setDashTab('gallery')" data-dtab="gallery" class="dtab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-gray-300 whitespace-nowrap">d) Photo Gallery Manager</button>
+      <button onclick="setDashTab('publish')" data-dtab="publish" class="dtab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-gray-300 whitespace-nowrap">e) Security &amp; Publish</button>
+    </div>
+
+    <!-- Scrollable Dashboard Body -->
+    <div id="dash-body" class="flex-1 overflow-y-auto p-4 sm:p-8 max-w-5xl w-full mx-auto space-y-6">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Bottom Save Bar -->
+    <div class="px-4 sm:px-8 py-4 bg-charcoal border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+      <p class="text-xs text-gray-400">Tip: Click <strong class="text-gold">Apply Changes</strong> to preview live, then click <strong class="text-emerald-400">Download Updated index.html</strong> to publish on GitHub/Netlify.</p>
+      <button onclick="applyDashboardChanges()" class="gold-btn px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold shadow-lg">
+        ✓ Apply Changes to Preview
+      </button>
+    </div>
+  </div>
+
+  <!-- COMPLETE SELF-CONTAINED APPLICATION SCRIPT -->
+  <script id="tls-app-script">
+    // =========================================================================
+    // DEFAULT_SITE_CONFIG (Serialized automatically when downloading index.html)
+    // =========================================================================
+    const DEFAULT_SITE_CONFIG = {
+      pin: "2026",
+      venueName: "TLS — The Lounge & Screen",
+      address: "TLS — The Lounge & Screen, Main City Square, India",
+      whatsappNumber: "9876543210",
+      instagramUrl: "https://www.instagram.com/tls.theloungeandscreen",
+      googleMapsUrl: "https://maps.google.com/?q=TLS+The+Lounge+and+Screen",
+      bannerText: "GRAND OPENING OFFER: Use code TLS15 for 15% OFF on Private Screenings!",
+      promoCode: "TLS15",
+      promoDiscountPercent: 15,
+      extraGuestFee: 200,
+      packages: [
+        {
+          id: "pkg-movie",
+          name: "Private Movie Screening",
+          price: 1499,
+          oldPrice: 1999,
+          duration: "3 Hrs",
+          includedGuests: 4,
+          badge: "Most Popular",
+          features: "120-inch 4K screen, Dolby Atmos surround sound, plush recliners & full OTT access."
+        },
+        {
+          id: "pkg-birthday",
+          name: "Birthday / Anniversary Celebration",
+          price: 2499,
+          oldPrice: 3299,
+          duration: "3 Hrs",
+          includedGuests: 6,
+          badge: "Best Seller",
+          features: "Private theatre + includes basic balloon & LED decor, spotlight cake table & custom welcome screen."
+        },
+        {
+          id: "pkg-couple",
+          name: "Couple Romantic Date Setup",
+          price: 1999,
+          oldPrice: 2599,
+          duration: "3 Hrs",
+          includedGuests: 2,
+          badge: "Couples Special",
+          features: "100% private couple suite with candle-light & rose petal vibe, fairy lights & romantic playlist."
+        },
+        {
+          id: "pkg-gaming",
+          name: "Live Cricket / PS5 Gaming Arena",
+          price: 1299,
+          oldPrice: 1799,
+          duration: "3 Hrs",
+          includedGuests: 6,
+          badge: "Squad Arena",
+          features: "Stadium-feel live IPL/Cricket screening or high-speed PS5 gaming battles on the giant screen."
+        }
+      ],
+      addons: [
+        { id: "add-neon", name: "Neon 'Happy Birthday' Sign", price: 399 },
+        { id: "add-pyro", name: "Cold Pyro & Fog Entry", price: 599 },
+        { id: "add-cake", name: "Designer Celebration Cake", price: 499 },
+        { id: "add-snacks", name: "Gourmet Snacks & Mocktails Combo", price: 449 }
+      ],
+      slots: [
+        { id: "slot-1", time: "10:00 AM - 1:00 PM", status: "Available" },
+        { id: "slot-2", time: "1:30 PM - 4:30 PM", status: "Available" },
+        { id: "slot-3", time: "5:00 PM - 8:00 PM", status: "Fast Filling" },
+        { id: "slot-4", time: "8:30 PM - 11:30 PM", status: "Available" }
+      ],
+      gallery: [
+        {
+          id: "gal-1",
+          tag: "Private Theatre",
+          title: "4K Dolby Atmos Cinema Suite",
+          desc: "Luxury velvet seating with ultra-HD projection & acoustic surround sound.",
+          src: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: "gal-2",
+          tag: "Celebration Setup",
+          title: "Birthday & Anniversary Decor",
+          desc: "Custom LED neon signage, balloons & ambient spotlight cake staging.",
+          src: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: "gal-3",
+          tag: "Romantic Date",
+          title: "Candlelight & Rose Petal Vibe",
+          desc: "Intimate private lounge crafted for memorable couple celebrations.",
+          src: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: "gal-4",
+          tag: "Lounge Seating",
+          title: "TLS Velvet Cafe & Lounge",
+          desc: "Artisanal mocktails, gourmet platters & warm golden lighting.",
+          src: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: "gal-5",
+          tag: "Private Screening",
+          title: "Late Night VIP Movie Experience",
+          desc: "Stream your favorite movies & shows in complete privacy.",
+          src: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: "gal-6",
+          tag: "Gaming & Sports",
+          title: "Live Cricket & PS5 Arena",
+          desc: "Cheer for every six or compete with friends on our giant screen.",
+          src: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80"
+        }
+      ]
+    };
+
+    const STORAGE_KEY = 'tls_lounge_config_v1';
+
+    // Load saved local changes if owner edited on this device, else use DEFAULT_SITE_CONFIG
+    function loadConfig() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          return JSON.parse(saved);
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_SITE_CONFIG));
+    }
+
+    let siteConfig = loadConfig();
+    let draftConfig = null;
+    let activeDashTab = 'venue';
+    let lastGeneratedPass = null;
+
+    let booking = {
+      packageId: siteConfig.packages[0].id,
+      date: '',
+      slotId: siteConfig.slots[0].id,
+      guests: 2,
+      selectedAddons: [],
+      appliedCode: '',
+      name: '',
+      phone: '',
+      notes: ''
+    };
+
+    // Toast Helper
+    function showToast(message, isError = false) {
+      const box = document.getElementById('toast-box');
+      const div = document.createElement('div');
+      div.className = `pointer-events-auto glass-card ${isError ? 'border-crimson' : 'border-gold'} px-4 py-3 rounded-xl shadow-2xl text-xs sm:text-sm font-medium text-white flex items-center justify-between gap-3`;
+      div.innerHTML = `<span>${message}</span><button onclick="this.parentElement.remove()" class="text-gray-400 hover:text-white">✕</button>`;
+      box.appendChild(div);
+      setTimeout(() => { if (div.parentElement) div.remove(); }, 3600);
+    }
+
+    // Render Entire Public Website
+    function renderPublicSite() {
+      // Banner & Branding
+      document.getElementById('ui-banner-text').textContent = siteConfig.bannerText;
+      document.getElementById('ui-banner-code').textContent = siteConfig.promoCode;
+      document.getElementById('ui-nav-title').innerHTML = siteConfig.venueName.includes('—')
+        ? `${siteConfig.venueName.split('—')[0].trim()} <span class="text-gold">— ${siteConfig.venueName.split('—')[1].trim()}</span>`
+        : siteConfig.venueName;
+      document.getElementById('ui-contact-name').textContent = siteConfig.venueName;
+      document.getElementById('ui-footer-name').textContent = siteConfig.venueName;
+
+      // Contact & Links
+      document.getElementById('ui-contact-address').textContent = siteConfig.address;
+      document.getElementById('ui-contact-map').href = siteConfig.googleMapsUrl;
+      document.getElementById('ui-nav-insta').href = siteConfig.instagramUrl;
+      document.getElementById('ui-contact-insta').href = siteConfig.instagramUrl;
+      document.getElementById('ui-footer-insta').href = siteConfig.instagramUrl;
+
+      const cleanDigits = String(siteConfig.whatsappNumber).replace(/\D/g, '');
+      const formattedPhone = cleanDigits.length === 10 ? `+91 ${cleanDigits.slice(0, 5)} ${cleanDigits.slice(5)}` : `+${cleanDigits}`;
+      document.getElementById('ui-contact-phone').textContent = formattedPhone;
+      document.getElementById('ui-call-link').href = `tel:+${cleanDigits.length === 10 ? '91' + cleanDigits : cleanDigits}`;
+
+      // Packages Grid
+      const pkgGrid = document.getElementById('ui-packages-grid');
+      pkgGrid.innerHTML = siteConfig.packages.map(pkg => `
+        <div class="glass-card glass-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full bg-gold/15 text-gold text-xs font-bold">${pkg.badge || 'VIP Suite'}</span>
+              <span class="text-xs text-gray-400 font-medium">${pkg.duration} • Up to ${pkg.includedGuests} Guests</span>
+            </div>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">${pkg.name}</h3>
+            <p class="text-sm text-gray-400 mt-2.5 leading-relaxed">${pkg.features}</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+            <div>
+              ${pkg.oldPrice && Number(pkg.oldPrice) > Number(pkg.price) ? `<span class="text-xs text-gray-500 line-through block">₹${Number(pkg.oldPrice).toLocaleString('en-IN')}</span>` : ''}
+              <span class="text-2xl sm:text-3xl font-extrabold text-gold">₹${Number(pkg.price).toLocaleString('en-IN')}</span>
+            </div>
+            <button onclick="pickPackageAndScroll('${pkg.id}')" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-gold hover:text-obsidian text-white text-xs sm:text-sm font-bold transition-all">
+              Select Slot →
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      // Gallery Grid
+      const galGrid = document.getElementById('ui-gallery-grid');
+      galGrid.innerHTML = siteConfig.gallery.map((item, idx) => `
+        <div onclick="openLightbox(${idx})" class="cursor-pointer glass-card glass-hover rounded-2xl overflow-hidden group">
+          <div class="relative aspect-[16/10] bg-obsidian overflow-hidden">
+            <img src="${item.src}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/800x500/121217/D4AF37?text=TLS+Luxury+Lounge'" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-obsidian/85 backdrop-blur-md border border-white/10 text-[10px] font-bold uppercase tracking-wider text-gold">
+              ${item.tag || 'TLS Suite'}
+            </span>
+          </div>
+          <div class="p-4">
+            <h4 class="font-bold text-white text-base">${item.title}</h4>
+            <p class="text-xs text-gray-400 mt-1">${item.desc || ''}</p>
+          </div>
+        </div>
+      `).join('');
+
+      // Booking Form Sync
+      if (!siteConfig.packages.some(p => p.id === booking.packageId)) {
+        booking.packageId = siteConfig.packages[0].id;
+      }
+      renderBookingPackages();
+      renderBookingSlots();
+      renderBookingAddons();
+      document.getElementById('ui-extra-guest-hint').textContent = `+₹${siteConfig.extraGuestFee} per extra guest beyond package limit`;
+      refreshSummary();
+    }
+
+    // Room Vibe & Lighting Mood Switcher
+    window.switchMood = function(mood) {
+      const stage = document.getElementById('mood-stage');
+      const screen = document.getElementById('mood-screen');
+      const badge = document.getElementById('mood-badge');
+      const title = document.getElementById('mood-title');
+      const desc = document.getElementById('mood-desc');
+      const seatL = document.getElementById('mood-seat-l');
+      const seatR = document.getElementById('mood-seat-r');
+      const strip = document.getElementById('mood-strip');
+
+      document.querySelectorAll('.mood-btn').forEach(btn => {
+        btn.className = btn.dataset.mood === mood
+          ? 'mood-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gold text-obsidian shadow-lg transition-all'
+          : 'mood-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-gray-300 hover:bg-white/10 border border-white/10 transition-all';
+      });
+
+      const themes = {
+        gold: {
+          stage: 'rounded-3xl p-6 sm:p-10 border transition-all duration-700 bg-[#14110B] border-gold/45 shadow-[0_0_90px_-20px_rgba(212,175,55,0.35)]',
+          screen: 'aspect-[21/9] rounded-2xl border-2 border-gold/60 bg-gradient-to-b from-[#261E11] to-[#0A0A0D] flex flex-col items-center justify-center p-6 text-center transition-all duration-700 shadow-2xl',
+          badgeClass: 'px-3 py-1 rounded-full bg-gold/20 text-gold text-[11px] font-bold uppercase tracking-widest mb-2',
+          badge: 'Royal Gold Theme',
+          title: 'Warm Golden Chandelier & Velvet Glow',
+          desc: 'Perfect for luxury family screenings, milestone anniversaries, and golden-hour portraits.',
+          seat: 'h-14 rounded-2xl bg-gold/15 border border-gold/30 flex items-center justify-center text-xs font-semibold text-gold transition-all duration-700',
+          strip: 'h-2 rounded-full bg-gold shadow-[0_0_20px_#D4AF37] transition-all duration-700'
+        },
+        rose: {
+          stage: 'rounded-3xl p-6 sm:p-10 border transition-all duration-700 bg-[#180B12] border-crimson/55 shadow-[0_0_90px_-20px_rgba(225,29,72,0.45)]',
+          screen: 'aspect-[21/9] rounded-2xl border-2 border-crimson/65 bg-gradient-to-b from-[#2E101D] to-[#0D070A] flex flex-col items-center justify-center p-6 text-center transition-all duration-700 shadow-2xl',
+          badgeClass: 'px-3 py-1 rounded-full bg-crimson/25 text-rose-300 text-[11px] font-bold uppercase tracking-widest mb-2',
+          badge: 'Romantic Rose Theme',
+          title: 'Crimson Candlelight & Rose Petal Ambience',
+          desc: 'Designed for private couple dates, proposals, and intimate anniversary surprises.',
+          seat: 'h-14 rounded-2xl bg-crimson/15 border border-crimson/35 flex items-center justify-center text-xs font-semibold text-rose-300 transition-all duration-700',
+          strip: 'h-2 rounded-full bg-crimson shadow-[0_0_22px_#E11D48] transition-all duration-700'
+        },
+        neon: {
+          stage: 'rounded-3xl p-6 sm:p-10 border transition-all duration-700 bg-[#0E0B1F] border-purple-500/55 shadow-[0_0_90px_-20px_rgba(168,85,247,0.45)]',
+          screen: 'aspect-[21/9] rounded-2xl border-2 border-purple-400/65 bg-gradient-to-b from-[#1E143B] to-[#090812] flex flex-col items-center justify-center p-6 text-center transition-all duration-700 shadow-2xl',
+          badgeClass: 'px-3 py-1 rounded-full bg-purple-500/25 text-purple-300 text-[11px] font-bold uppercase tracking-widest mb-2',
+          badge: 'Neon Party Theme',
+          title: 'Electric Violet & Cyber-Neon Pulse',
+          desc: 'High-energy RGB glow for midnight birthday parties, PS5 gaming & squad nights.',
+          seat: 'h-14 rounded-2xl bg-purple-500/15 border border-purple-400/35 flex items-center justify-center text-xs font-semibold text-purple-300 transition-all duration-700',
+          strip: 'h-2 rounded-full bg-purple-500 shadow-[0_0_22px_#A855F7] transition-all duration-700'
+        },
+        cinema: {
+          stage: 'rounded-3xl p-6 sm:p-10 border transition-all duration-700 bg-[#070709] border-white/15 shadow-2xl',
+          screen: 'aspect-[21/9] rounded-2xl border-2 border-white/25 bg-gradient-to-b from-[#151722] to-[#050507] flex flex-col items-center justify-center p-6 text-center transition-all duration-700 shadow-2xl',
+          badgeClass: 'px-3 py-1 rounded-full bg-white/10 text-gray-300 text-[11px] font-bold uppercase tracking-widest mb-2',
+          badge: 'Cinema Dark Theme',
+          title: 'Zero-Glare IMAX-Style Theatre Blackout',
+          desc: 'Pure pitch-black acoustic environment focused 100% on 4K Dolby Atmos cinema.',
+          seat: 'h-14 rounded-2xl bg-white/5 border border-white/15 flex items-center justify-center text-xs font-semibold text-gray-300 transition-all duration-700',
+          strip: 'h-2 rounded-full bg-sky-400/70 shadow-[0_0_16px_#38BDF8] transition-all duration-700'
+        }
+      };
+
+      const t = themes[mood];
+      stage.className = t.stage;
+      screen.className = t.screen;
+      badge.className = t.badgeClass;
+      badge.textContent = t.badge;
+      title.textContent = t.title;
+      desc.textContent = t.desc;
+      seatL.className = t.seat;
+      seatR.className = t.seat;
+      strip.className = t.strip;
+    };
+
+    // Lightbox Functions
+    window.openLightbox = function(idx) {
+      const item = siteConfig.gallery[idx];
+      if (!item) return;
+      document.getElementById('lb-img').src = item.src;
+      document.getElementById('lb-tag').textContent = item.tag || 'TLS Suite';
+      document.getElementById('lb-title').textContent = item.title;
+      document.getElementById('lb-desc').textContent = item.desc || '';
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeLightbox = function() {
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    // Booking Logic
+    window.pickPackageAndScroll = function(pkgId) {
+      booking.packageId = pkgId;
+      renderBookingPackages();
+      refreshSummary();
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    function renderBookingPackages() {
+      const box = document.getElementById('ui-booking-packages');
+      box.innerHTML = siteConfig.packages.map(pkg => {
+        const active = booking.packageId === pkg.id;
+        return `
+          <div onclick="chooseBookingPackage('${pkg.id}')" class="cursor-pointer p-4 rounded-xl border transition-all flex items-center justify-between gap-4 ${active ? 'bg-gold/15 border-gold' : 'bg-obsidian/70 border-white/10 hover:border-white/25'}">
+            <div class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full border-2 flex items-center justify-center mt-0.5 shrink-0 ${active ? 'border-gold' : 'border-gray-500'}">
+                ${active ? '<div class="w-2.5 h-2.5 rounded-full bg-gold"></div>' : ''}
+              </div>
+              <div>
+                <p class="font-bold text-white text-sm sm:text-base">${pkg.name}</p>
+                <p class="text-xs text-gray-400 mt-0.5">${pkg.duration} • Includes up to ${pkg.includedGuests} guests</p>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              ${pkg.oldPrice && Number(pkg.oldPrice) > Number(pkg.price) ? `<span class="text-[11px] text-gray-500 line-through block">₹${Number(pkg.oldPrice).toLocaleString('en-IN')}</span>` : ''}
+              <span class="font-extrabold text-gold text-base sm:text-lg">₹${Number(pkg.price).toLocaleString('en-IN')}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.chooseBookingPackage = function(id) {
+      booking.packageId = id;
+      renderBookingPackages();
+      refreshSummary();
+    };
+
+    function renderBookingSlots() {
+      const box = document.getElementById('ui-booking-slots');
+      if (!siteConfig.slots.some(s => s.id === booking.slotId && s.status !== 'Booked')) {
+        const avail = siteConfig.slots.find(s => s.status !== 'Booked');
+        if (avail) booking.slotId = avail.id;
+      }
+
+      box.innerHTML = siteConfig.slots.map(slot => {
+        const isBooked = slot.status === 'Booked';
+        const isSelected = booking.slotId === slot.id && !isBooked;
+        let badge = 'bg-emerald-500/15 text-emerald-400';
+        if (slot.status === 'Fast Filling') badge = 'bg-amber-500/20 text-amber-300';
+        if (isBooked) badge = 'bg-crimson/20 text-crimson';
+
+        return `
+          <button type="button" ${isBooked ? 'disabled' : `onclick="chooseBookingSlot('${slot.id}')"`} class="p-3.5 rounded-xl border text-left transition-all flex items-center justify-between gap-2 ${isBooked ? 'opacity-45 cursor-not-allowed bg-obsidian border-white/5' : isSelected ? 'bg-gold/20 border-gold shadow-md' : 'bg-obsidian border-white/15 hover:border-gold/50'}">
+            <span class="text-xs sm:text-sm font-bold text-white">${slot.time}</span>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold shrink-0 ${badge}">${slot.status}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    window.chooseBookingSlot = function(id) {
+      booking.slotId = id;
+      renderBookingSlots();
+      refreshSummary();
+    };
+
+    window.adjustGuests = function(delta) {
+      const next = booking.guests + delta;
+      if (next >= 1 && next <= 20) {
+        booking.guests = next;
+        document.getElementById('book-guests-val').textContent = next;
+        refreshSummary();
+      }
+    };
+
+    function renderBookingAddons() {
+      const box = document.getElementById('ui-booking-addons');
+      box.innerHTML = siteConfig.addons.map(addon => {
+        const checked = booking.selectedAddons.includes(addon.id);
+        return `
+          <div onclick="toggleBookingAddon('${addon.id}')" class="cursor-pointer p-3.5 rounded-xl border transition-all flex items-center justify-between gap-2 ${checked ? 'bg-gold/15 border-gold' : 'bg-obsidian/70 border-white/10 hover:border-white/25'}">
+            <div class="flex items-center gap-2.5">
+              <div class="w-4 h-4 rounded flex items-center justify-center border text-xs font-bold shrink-0 ${checked ? 'bg-gold border-gold text-obsidian' : 'border-gray-500'}">
+                ${checked ? '✓' : ''}
+              </div>
+              <span class="text-xs sm:text-sm font-medium text-gray-200">${addon.name}</span>
+            </div>
+            <span class="text-xs font-bold text-gold shrink-0">+₹${addon.price}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.toggleBookingAddon = function(id) {
+      if (booking.selectedAddons.includes(id)) {
+        booking.selectedAddons = booking.selectedAddons.filter(x => x !== id);
+      } else {
+        booking.selectedAddons.push(id);
+      }
+      renderBookingAddons();
+      refreshSummary();
+    };
+
+    window.copyAndApplyOffer = function() {
+      const code = siteConfig.promoCode;
+      document.getElementById('book-promo').value = code;
+      applyPromo();
+      copyText(code, `Promo code "${code}" copied & applied!`);
+    };
+
+    window.applyPromo = function() {
+      const val = document.getElementById('book-promo').value.trim().toUpperCase();
+      const fb = document.getElementById('promo-feedback');
+      fb.classList.remove('hidden');
+
+      if (val && val === siteConfig.promoCode.toUpperCase()) {
+        booking.appliedCode = val;
+        fb.className = 'text-xs mt-1.5 text-emerald-400 font-semibold';
+        fb.textContent = `✓ Code ${val} applied! (${siteConfig.promoDiscountPercent}% OFF)`;
+      } else {
+        booking.appliedCode = '';
+        fb.className = 'text-xs mt-1.5 text-crimson';
+        fb.textContent = `Invalid code. Try ${siteConfig.promoCode}`;
+      }
+      refreshSummary();
+    };
+
+    function computeBill() {
+      const pkg = siteConfig.packages.find(p => p.id === booking.packageId) || siteConfig.packages[0];
+      const extraGuests = Math.max(0, booking.guests - Number(pkg.includedGuests));
+      const extraCharge = extraGuests * Number(siteConfig.extraGuestFee || 200);
+      const chosenAddons = siteConfig.addons.filter(a => booking.selectedAddons.includes(a.id));
+      const addonsTotal = chosenAddons.reduce((s, a) => s + Number(a.price), 0);
+      const subtotal = Number(pkg.price) + extraCharge + addonsTotal;
+
+      let discount = 0;
+      if (booking.appliedCode && booking.appliedCode === siteConfig.promoCode.toUpperCase()) {
+        discount = Math.round((subtotal * Number(siteConfig.promoDiscountPercent)) / 100);
+      }
+      const total = Math.max(0, subtotal - discount);
+      return { pkg, extraGuests, extraCharge, chosenAddons, addonsTotal, discount, total };
+    }
+
+    window.refreshSummary = function() {
+      booking.date = document.getElementById('book-date').value;
+      booking.name = document.getElementById('book-name').value.trim();
+      booking.phone = document.getElementById('book-phone').value.trim();
+      booking.notes = document.getElementById('book-notes').value.trim();
+
+      const slot = siteConfig.slots.find(s => s.id === booking.slotId) || siteConfig.slots[0];
+      const { pkg, extraGuests, extraCharge, chosenAddons, addonsTotal, discount, total } = computeBill();
+
+      document.getElementById('sum-pkg-name').textContent = pkg.name;
+      document.getElementById('sum-slot-info').textContent = `${booking.date || 'Select Date'} • ${slot ? slot.time : ''}`;
+      document.getElementById('sum-guest-info').textContent = `${booking.guests} Guest${booking.guests > 1 ? 's' : ''}`;
+      document.getElementById('sum-pkg-price').textContent = `₹${Number(pkg.price).toLocaleString('en-IN')}`;
+
+      const extraRow = document.getElementById('sum-extra-row');
+      if (extraGuests > 0) {
+        extraRow.classList.remove('hidden');
+        document.getElementById('sum-extra-price').textContent = `+₹${extraCharge.toLocaleString('en-IN')} (${extraGuests} extra)`;
+      } else {
+        extraRow.classList.add('hidden');
+      }
+
+      const addonsBox = document.getElementById('sum-addons-box');
+      const addonRow = document.getElementById('sum-addon-row');
+      if (chosenAddons.length > 0) {
+        addonsBox.classList.remove('hidden');
+        addonRow.classList.remove('hidden');
+        document.getElementById('sum-addons-items').innerHTML = chosenAddons.map(a => `<div class="flex justify-between"><span>• ${a.name}</span><span>₹${a.price}</span></div>`).join('');
+        document.getElementById('sum-addon-price').textContent = `+₹${addonsTotal.toLocaleString('en-IN')}`;
+      } else {
+        addonsBox.classList.add('hidden');
+        addonRow.classList.add('hidden');
+      }
+
+      const discRow = document.getElementById('sum-disc-row');
+      if (discount > 0) {
+        discRow.classList.remove('hidden');
+        document.getElementById('sum-disc-label').textContent = `Promo (${booking.appliedCode} - ${siteConfig.promoDiscountPercent}%)`;
+        document.getElementById('sum-disc-val').textContent = `-₹${discount.toLocaleString('en-IN')}`;
+      } else {
+        discRow.classList.add('hidden');
+      }
+
+      document.getElementById('sum-total-payable').textContent = `₹${total.toLocaleString('en-IN')}`;
+    };
+
+    // VIP Pass & WhatsApp Action
+    window.generateVipPass = function() {
+      refreshSummary();
+      if (!booking.name) {
+        showToast('Please enter your Customer Name.', true);
+        document.getElementById('book-name').focus();
+        return;
+      }
+      if (!booking.phone || booking.phone.replace(/\D/g, '').length < 10) {
+        showToast('Please enter a valid 10-digit Mobile Number.', true);
+        document.getElementById('book-phone').focus();
+        return;
+      }
+
+      const slot = siteConfig.slots.find(s => s.id === booking.slotId) || siteConfig.slots[0];
+      const { pkg, chosenAddons, discount, total } = computeBill();
+      const passId = 'TLS-' + Math.floor(1000 + Math.random() * 9000);
+
+      lastGeneratedPass = {
+        passId,
+        name: booking.name,
+        phone: booking.phone,
+        pkgName: pkg.name,
+        duration: pkg.duration,
+        date: booking.date,
+        slotTime: slot ? slot.time : '',
+        guests: booking.guests,
+        addons: chosenAddons.length ? chosenAddons.map(a => a.name).join(', ') : 'None',
+        promo: discount > 0 ? `${booking.appliedCode} (-₹${discount})` : 'None',
+        notes: booking.notes,
+        total
+      };
+
+      document.getElementById('vip-id').textContent = lastGeneratedPass.passId;
+      document.getElementById('vip-name').textContent = lastGeneratedPass.name;
+      document.getElementById('vip-phone').textContent = lastGeneratedPass.phone;
+      document.getElementById('vip-pkg').textContent = lastGeneratedPass.pkgName;
+      document.getElementById('vip-slot').textContent = `${lastGeneratedPass.date} | ${lastGeneratedPass.slotTime}`;
+      document.getElementById('vip-guests').textContent = `${lastGeneratedPass.guests} Guests`;
+      document.getElementById('vip-addons').textContent = lastGeneratedPass.addons;
+      document.getElementById('vip-total').textContent = `₹${lastGeneratedPass.total.toLocaleString('en-IN')}`;
+
+      const modal = document.getElementById('vip-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      // Automatically open WhatsApp with pre-filled booking message
+      openWhatsAppWithPass();
+    };
+
+    window.closeVipModal = function() {
+      const modal = document.getElementById('vip-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    function buildWhatsAppMessage(p) {
+      return [
+        `*VIP SLOT BOOKING — ${siteConfig.venueName}*`,
+        `*Booking ID:* ${p.passId}`,
+        `----------------------------------`,
+        `*Name:* ${p.name}`,
+        `*Mobile:* ${p.phone}`,
+        `*Package:* ${p.pkgName} (${p.duration})`,
+        `*Date:* ${p.date}`,
+        `*Time Slot:* ${p.slotTime}`,
+        `*Guests:* ${p.guests}`,
+        `*Add-Ons:* ${p.addons}`,
+        p.promo !== 'None' ? `*Promo Applied:* ${p.promo}` : null,
+        p.notes ? `*Note:* ${p.notes}` : null,
+        `*Total Payable:* ₹${p.total.toLocaleString('en-IN')}`,
+        `----------------------------------`,
+        `Please confirm my VIP reservation!`
+      ].filter(Boolean).join('\n');
+    }
+
+    window.openWhatsAppWithPass = function() {
+      if (!lastGeneratedPass) return;
+      const msg = buildWhatsAppMessage(lastGeneratedPass);
+      const digits = String(siteConfig.whatsappNumber).replace(/\D/g, '');
+      const waTarget = digits.length === 10 ? '91' + digits : digits;
+      window.open(`https://wa.me/${waTarget}?text=${encodeURIComponent(msg)}`, '_blank');
+    };
+
+    window.copyVipDetails = function() {
+      if (!lastGeneratedPass) return;
+      copyText(buildWhatsAppMessage(lastGeneratedPass), 'VIP Pass details copied!');
+    };
+
+    window.chatWhatsApp = function() {
+      const digits = String(siteConfig.whatsappNumber).replace(/\D/g, '');
+      const waTarget = digits.length === 10 ? '91' + digits : digits;
+      const text = encodeURIComponent(`Hi ${siteConfig.venueName}! I want to inquire about booking a private suite.`);
+      window.open(`https://wa.me/${waTarget}?text=${text}`, '_blank');
+    };
+
+    function copyText(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg);
+      } catch (e) {
+        showToast('Could not copy text.', true);
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // HIDDEN PIN-PROTECTED OWNER DASHBOARD
+    // =========================================================================
+    window.openPinModal = function() {
+      document.getElementById('pin-input').value = '';
+      const m = document.getElementById('pin-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      setTimeout(() => document.getElementById('pin-input').focus(), 100);
+    };
+
+    window.closePinModal = function() {
+      const m = document.getElementById('pin-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    };
+
+    window.checkOwnerPin = function(e) {
+      e.preventDefault();
+      const entered = document.getElementById('pin-input').value.trim();
+      if (entered === String(siteConfig.pin)) {
+        closePinModal();
+        openOwnerDashboard();
+        showToast('Owner Dashboard Unlocked!');
+      } else {
+        showToast('Wrong PIN! Access Denied.', true);
+        document.getElementById('pin-input').value = '';
+      }
+    };
+
+    function openOwnerDashboard() {
+      draftConfig = JSON.parse(JSON.stringify(siteConfig));
+      const d = document.getElementById('owner-dashboard');
+      d.classList.remove('hidden');
+      d.classList.add('flex');
+      setDashTab('venue');
+    }
+
+    window.closeOwnerDashboard = function() {
+      const d = document.getElementById('owner-dashboard');
+      d.classList.add('hidden');
+      d.classList.remove('flex');
+      draftConfig = null;
+    };
+
+    window.setDashTab = function(tab) {
+      activeDashTab = tab;
+      document.querySelectorAll('.dtab-btn').forEach(btn => {
+        btn.className = btn.dataset.dtab === tab
+          ? 'dtab-btn px-4 py-2 rounded-xl text-xs font-bold bg-gold text-obsidian whitespace-nowrap'
+          : 'dtab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-gray-300 hover:bg-white/10 whitespace-nowrap';
+      });
+      renderDashTab();
+    };
+
+    function renderDashTab() {
+      const body = document.getElementById('dash-body');
+
+      if (activeDashTab === 'venue') {
+        body.innerHTML = `
+          <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+            <h3 class="text-lg font-bold text-white">Venue Info, WhatsApp &amp; Offers</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="text-xs text-gray-400 block mb-1">Venue Name</label>
+                <input type="text" value="${draftConfig.venueName}" onchange="draftConfig.venueName = this.value" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm" />
+              </div>
+              <div>
+                <label class="text-xs text-gold font-bold block mb-1">Phone / WhatsApp Number (10-digit Indian)</label>
+                <input type="text" value="${draftConfig.whatsappNumber}" placeholder="e.g. 9876543210" onchange="draftConfig.whatsappNumber = this.value" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-gold/40 text-gold font-bold text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="text-xs text-gray-400 block mb-1">Full Venue Address</label>
+              <textarea rows="2" onchange="draftConfig.address = this.value" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm">${draftConfig.address}</textarea>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="text-xs text-gray-400 block mb-1">Instagram URL</label>
+                <input type="url" value="${draftConfig.instagramUrl}" onchange="draftConfig.instagramUrl = this.value" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm" />
+              </div>
+              <div>
+                <label class="text-xs text-gray-400 block mb-1">Google Maps URL</label>
+                <input type="url" value="${draftConfig.googleMapsUrl}" onchange="draftConfig.googleMapsUrl = this.value" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm" />
+              </div>
+            </div>
+            <div class="pt-4 border-t border-white/10 space-y-4">
+              <div>
+                <label class="text-xs text-gray-400 block mb-1">Top Offer Banner Text</label>
+                <input type="text" value="${draftConfig.bannerText}" onchange="draftConfig.bannerText = this.value" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm" />
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="text-xs text-gray-400 block mb-1">Promo Code</label>
+                  <input type="text" value="${draftConfig.promoCode}" onchange="draftConfig.promoCode = this.value.toUpperCase()" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-gold/40 text-gold font-mono font-bold uppercase text-sm" />
+                </div>
+                <div>
+                  <label class="text-xs text-gray-400 block mb-1">Promo Discount (%)</label>
+                  <input type="number" min="0" max="90" value="${draftConfig.promoDiscountPercent}" onchange="draftConfig.promoDiscountPercent = Number(this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-gold/40 text-gold font-bold text-sm" />
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (activeDashTab === 'rates') {
+        body.innerHTML = `
+          <div class="space-y-5">
+            <div class="glass-card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h4 class="text-sm font-bold text-white">Extra Guest Fee (₹ per guest)</h4>
+                <p class="text-xs text-gray-400">Charged automatically when guest count exceeds a package's included limit.</p>
+              </div>
+              <input type="number" value="${draftConfig.extraGuestFee}" onchange="draftConfig.extraGuestFee = Number(this.value)" class="w-32 px-3.5 py-2.5 rounded-xl bg-obsidian border border-gold/40 text-gold font-bold text-sm" />
+            </div>
+
+            <div class="glass-card rounded-2xl p-5 space-y-4">
+              <h4 class="text-base font-bold text-white">Edit Packages &amp; Rates (₹)</h4>
+              ${draftConfig.packages.map((pkg, i) => `
+                <div class="p-4 rounded-xl bg-obsidian border border-white/10 space-y-3">
+                  <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                    <div class="sm:col-span-2">
+                      <label class="text-[11px] text-gray-400 block mb-1">Package Name</label>
+                      <input type="text" value="${pkg.name}" onchange="draftConfig.packages[${i}].name = this.value" class="w-full px-3 py-2 rounded-lg bg-charcoal border border-white/15 text-white text-sm" />
+                    </div>
+                    <div>
+                      <label class="text-[11px] text-gold font-bold block mb-1">Price (₹)</label>
+                      <input type="number" value="${pkg.price}" onchange="draftConfig.packages[${i}].price = Number(this.value)" class="w-full px-3 py-2 rounded-lg bg-charcoal border border-gold/40 text-gold font-bold text-sm" />
+                    </div>
+                    <div>
+                      <label class="text-[11px] text-gray-400 block mb-1">Old Strike Price (₹)</label>
+                      <input type="number" value="${pkg.oldPrice}" onchange="draftConfig.packages[${i}].oldPrice = Number(this.value)" class="w-full px-3 py-2 rounded-lg bg-charcoal border border-white/15 text-gray-300 text-sm" />
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    <div>
+                      <label class="text-[11px] text-gray-400 block mb-1">Duration</label>
+                      <input type="text" value="${pkg.duration}" onchange="draftConfig.packages[${i}].duration = this.value" class="w-full px-3 py-2 rounded-lg bg-charcoal border border-white/15 text-white text-xs" />
+                    </div>
+                    <div>
+                      <label class="text-[11px] text-gray-400 block mb-1">Included Guests</label>
+                      <input type="number" value="${pkg.includedGuests}" onchange="draftConfig.packages[${i}].includedGuests = Number(this.value)" class="w-full px-3 py-2 rounded-lg bg-charcoal border border-white/15 text-white text-xs" />
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                      <label class="text-[11px] text-gray-400 block mb-1">Tag Badge</label>
+                      <input type="text" value="${pkg.badge || ''}" onchange="draftConfig.packages[${i}].badge = this.value" class="w-full px-3 py-2 rounded-lg bg-charcoal border border-white/15 text-white text-xs" />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="text-[11px] text-gray-400 block mb-1">Features Description</label>
+                    <input type="text" value="${pkg.features}" onchange="draftConfig.packages[${i}].features = this.value" class="w-full px-3 py-2 rounded-lg bg-charcoal border border-white/15 text-gray-300 text-xs" />
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="glass-card rounded-2xl p-5 space-y-3">
+              <h4 class="text-base font-bold text-white">Edit Add-On Prices (₹)</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${draftConfig.addons.map((a, i) => `
+                  <div class="p-3 rounded-xl bg-obsidian border border-white/10 flex items-center justify-between gap-3">
+                    <input type="text" value="${a.name}" onchange="draftConfig.addons[${i}].name = this.value" class="flex-1 px-3 py-2 rounded-lg bg-charcoal border border-white/15 text-white text-xs sm:text-sm" />
+                    <div class="flex items-center gap-1">
+                      <span class="text-gold font-bold text-sm">₹</span>
+                      <input type="number" value="${a.price}" onchange="draftConfig.addons[${i}].price = Number(this.value)" class="w-24 px-2.5 py-2 rounded-lg bg-charcoal border border-gold/40 text-gold font-bold text-sm" />
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (activeDashTab === 'slots') {
+        body.innerHTML = `
+          <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+            <h3 class="text-lg font-bold text-white">Manage Time Slot Availability</h3>
+            <p class="text-xs text-gray-400">Set any time slot to 'Booked' to lock it on the customer booking calendar.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${draftConfig.slots.map((slot, i) => `
+                <div class="p-4 rounded-xl bg-obsidian border border-white/10 space-y-3">
+                  <div>
+                    <label class="text-[11px] text-gray-400 block mb-1">Time Slot Label</label>
+                    <input type="text" value="${slot.time}" onchange="draftConfig.slots[${i}].time = this.value" class="w-full px-3 py-2 rounded-lg bg-charcoal border border-white/15 text-white font-bold text-sm" />
+                  </div>
+                  <div>
+                    <label class="text-[11px] text-gray-400 block mb-1">Live Status</label>
+                    <select onchange="draftConfig.slots[${i}].status = this.value" class="w-full px-3 py-2.5 rounded-lg bg-charcoal border border-gold/40 text-white text-sm font-semibold">
+                      <option value="Available" ${slot.status === 'Available' ? 'selected' : ''}>🟢 Available</option>
+                      <option value="Fast Filling" ${slot.status === 'Fast Filling' ? 'selected' : ''}>🟠 Fast Filling</option>
+                      <option value="Booked" ${slot.status === 'Booked' ? 'selected' : ''}>🔴 Booked</option>
+                    </select>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (activeDashTab === 'gallery') {
+        body.innerHTML = `
+          <div class="space-y-5">
+            <div class="glass-card rounded-2xl p-5 space-y-4">
+              <h3 class="text-base font-bold text-gold">+ Add Real Venue Photos</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input type="text" id="dash-photo-title" placeholder="Photo Title (e.g. TLS Main Screen)" class="px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-xs sm:text-sm" />
+                <input type="text" id="dash-photo-tag" placeholder="Category Tag (e.g. Private Theatre)" class="px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-xs sm:text-sm" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                <!-- Device Upload with Automatic Canvas Compression -->
+                <div class="p-4 rounded-xl bg-obsidian border border-dashed border-gold/40 text-center">
+                  <p class="text-xs text-gray-300 mb-2.5">Upload from Phone / PC Gallery (Auto-Compressed)</p>
+                  <label class="cursor-pointer inline-flex items-center justify-center px-4 py-2.5 rounded-xl gold-btn font-extrabold text-xs">
+                    <span>Choose Photo File</span>
+                    <input type="file" accept="image/*" class="hidden" onchange="handleCompressedUpload(event)" />
+                  </label>
+                </div>
+
+                <!-- Paste Image URL -->
+                <div class="p-4 rounded-xl bg-obsidian border border-white/15 flex flex-col justify-between gap-2">
+                  <p class="text-xs text-gray-300">Or Paste Direct Image URL</p>
+                  <div class="flex gap-2">
+                    <input type="url" id="dash-photo-url" placeholder="https://..." class="flex-1 px-3 py-2 rounded-lg bg-charcoal border border-white/15 text-white text-xs" />
+                    <button type="button" onclick="addPhotoByUrl()" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-gold hover:text-obsidian text-white font-bold text-xs">Add</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              ${draftConfig.gallery.map((g, i) => `
+                <div class="p-3 rounded-2xl bg-charcoal border border-white/10 flex flex-col justify-between gap-2">
+                  <div class="aspect-[16/10] rounded-xl overflow-hidden bg-obsidian">
+                    <img src="${g.src}" alt="${g.title}" class="w-full h-full object-cover" />
+                  </div>
+                  <div class="flex items-center justify-between gap-2 pt-1">
+                    <span class="text-xs font-bold text-white truncate">${g.title}</span>
+                    <button onclick="removeGalleryItem(${i})" class="px-2.5 py-1 rounded-lg bg-crimson/20 text-crimson hover:bg-crimson hover:text-white text-[11px] font-bold transition-colors">Remove</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (activeDashTab === 'publish') {
+        body.innerHTML = `
+          <div class="space-y-6 max-w-2xl">
+            <div class="glass-card rounded-2xl p-5 sm:p-6 border-emerald-500/35 space-y-3">
+              <h3 class="text-lg font-bold text-emerald-400">Publish Permanent Changes Worldwide</h3>
+              <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                When you click <strong>Download Updated index.html</strong> below, all your new rates, uploaded photos, address, and WhatsApp number are baked directly into a fresh <code class="text-gold">index.html</code> file. Upload that file to GitHub Pages or Netlify so every customer sees your latest updates permanently!
+              </p>
+              <button onclick="downloadUpdatedHtml()" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian font-extrabold text-xs sm:text-sm shadow-lg">
+                ⬇ Download Updated index.html Now
+              </button>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+              <h3 class="text-base font-bold text-white">Security &amp; Reset</h3>
+              <div>
+                <label class="text-xs text-gray-400 block mb-1.5">Change Owner PIN (Min 4 digits)</label>
+                <input type="text" maxlength="8" inputmode="numeric" value="${draftConfig.pin}" onchange="if(this.value.trim().length >= 4) draftConfig.pin = this.value.trim()" class="w-48 px-4 py-2.5 rounded-xl bg-obsidian border border-gold/40 text-gold font-mono font-bold text-lg tracking-widest" />
+              </div>
+              <div class="pt-3 border-t border-white/10">
+                <button onclick="resetToDefaults()" class="px-4 py-2.5 rounded-xl bg-crimson/20 hover:bg-crimson text-crimson hover:text-white text-xs font-bold transition-colors">
+                  Reset Everything to Default
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // HTML5 Canvas Automatic Image Compression (Max 900px width, 0.75 JPEG quality)
+    window.handleCompressedUpload = function(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const title = document.getElementById('dash-photo-title').value.trim() || file.name.replace(/\.[^/.]+$/, '');
+      const tag = document.getElementById('dash-photo-tag').value.trim() || 'TLS Lounge';
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const MAX_WIDTH = 900;
+          const scale = Math.min(1, MAX_WIDTH / img.width);
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.75);
+
+          draftConfig.gallery.unshift({
+            id: 'gal-' + Date.now(),
+            tag,
+            title,
+            desc: 'TLS — The Lounge & Screen Showcase',
+            src: compressedDataUrl
+          });
+          renderDashTab();
+          showToast('Photo compressed & added! Click "Apply Changes" to save.');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.addPhotoByUrl = function() {
+      const url = document.getElementById('dash-photo-url').value.trim();
+      if (!url) {
+        showToast('Please paste an image URL first.', true);
+        return;
+      }
+      const title = document.getElementById('dash-photo-title').value.trim() || 'TLS Luxury Suite';
+      const tag = document.getElementById('dash-photo-tag').value.trim() || 'TLS Lounge';
+
+      draftConfig.gallery.unshift({
+        id: 'gal-' + Date.now(),
+        tag,
+        title,
+        desc: 'TLS — The Lounge & Screen Showcase',
+        src: url
+      });
+      renderDashTab();
+      showToast('Photo URL added!');
+    };
+
+    window.removeGalleryItem = function(idx) {
+      draftConfig.gallery.splice(idx, 1);
+      renderDashTab();
+    };
+
+    window.applyDashboardChanges = function() {
+      if (!draftConfig) return;
+      siteConfig = JSON.parse(JSON.stringify(draftConfig));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(siteConfig));
+      } catch (e) {}
+      renderPublicSite();
+      showToast('Changes applied to live preview!');
+    };
+
+    window.resetToDefaults = function() {
+      localStorage.removeItem(STORAGE_KEY);
+      siteConfig = JSON.parse(JSON.stringify(DEFAULT_SITE_CONFIG));
+      draftConfig = JSON.parse(JSON.stringify(DEFAULT_SITE_CONFIG));
+      renderPublicSite();
+      renderDashTab();
+      showToast('Reset to default settings.');
+    };
+
+    // Serialize current customized config directly into a clean downloadable index.html
+    window.downloadUpdatedHtml = function() {
+      if (draftConfig) {
+        siteConfig = JSON.parse(JSON.stringify(draftConfig));
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(siteConfig)); } catch (e) {}
+        renderPublicSite();
+      }
+
+      // Clone document and reset transient modal/toast UI states before serializing
+      const docClone = document.documentElement.cloneNode(true);
+      docClone.querySelector('#toast-box').innerHTML = '';
+      ['lightbox-modal', 'vip-modal', 'pin-modal', 'owner-dashboard'].forEach(id => {
+        const el = docClone.querySelector('#' + id);
+        if (el) {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      });
+
+      const scriptTag = docClone.querySelector('#tls-app-script');
+      if (scriptTag) {
+        const serializedJson = JSON.stringify(siteConfig, null, 6);
+        scriptTag.textContent = scriptTag.textContent.replace(
+          /const DEFAULT_SITE_CONFIG = \{[\s\S]*?\n    \};/,
+          `const DEFAULT_SITE_CONFIG = ${serializedJson};`
+        );
+      }
+
+      const finalHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
+      const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'index.html';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(link.href);
+      showToast('Downloaded updated index.html! Upload it to GitHub/Netlify.');
+    };
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      const today = new Date().toISOString().split('T')[0];
+      const dateEl = document.getElementById('book-date');
+      dateEl.min = today;
+      dateEl.value = today;
+
+      Object.defineProperty(window, 'draftConfig', {
+        get: () => draftConfig,
+        set: (v) => { draftConfig = v; }
+      });
+
+      renderPublicSite();
+    });
+  </script>
+</body>
+</html>
